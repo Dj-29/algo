@@ -1,0 +1,77 @@
+ALGORITHM SentenceAnalysis
+{
+    Purpose: Read a sentence character by character and determine:
+    - Length of sentence (number of characters)
+    - Number of words 
+    - Number of vowels
+}
+
+VAR
+    char : CHARACTER;           // Current character being read
+    length_counter : INTEGER;   // Counter for sentence length
+    word_counter : INTEGER;     // Counter for number of words
+    vowel_counter : INTEGER;    // Counter for number of vowels
+
+BEGIN
+    // Initialize counters
+    length_counter := 0;
+    word_counter := 0;
+    vowel_counter := 0;
+    
+    // Read characters until we encounter a period (.)
+    REPEAT
+        READ(char);
+        
+        // Increment length counter for every character (including the period)
+        length_counter := length_counter + 1;
+        
+        // Check if current character is a vowel (a, e, i, o, u - both cases)
+        IF (char = 'a') OR (char = 'e') OR (char = 'i') OR (char = 'o') OR (char = 'u') OR
+           (char = 'A') OR (char = 'E') OR (char = 'I') OR (char = 'O') OR (char = 'U') THEN
+            vowel_counter := vowel_counter + 1;
+        END_IF;
+        
+        // Check if current character is a space to count words
+        // Each space indicates the end of a word
+        IF (char = ' ') THEN
+            word_counter := word_counter + 1;
+        END_IF;
+        
+    UNTIL (char = '.');
+    
+    // Add 1 to word count because the last word doesn't have a space after it
+    // (it ends with a period instead)
+    word_counter := word_counter + 1;
+    
+    // Display results
+    WRITE("Length of sentence: ", length_counter);
+    WRITE("Number of words: ", word_counter);
+    WRITE("Number of vowels: ", vowel_counter);
+    
+END.
+
+{
+    EXAMPLE EXECUTION:
+    Input: "Hello world."
+    
+    Step-by-step trace:
+    H: length=1, vowels=0, words=0
+    e: length=2, vowels=1, words=0
+    l: length=3, vowels=1, words=0
+    l: length=4, vowels=1, words=0
+    o: length=5, vowels=2, words=0
+    ' ': length=6, vowels=2, words=1 (space found)
+    w: length=7, vowels=2, words=1
+    o: length=8, vowels=3, words=1
+    r: length=9, vowels=3, words=1
+    l: length=10, vowels=3, words=1
+    d: length=11, vowels=3, words=1
+    .: length=12, vowels=3, words=1, STOP
+    
+    Final word count: words=1+1=2 (add 1 for last word)
+    
+    Output:
+    Length of sentence: 12
+    Number of words: 2
+    Number of vowels: 3
+}
